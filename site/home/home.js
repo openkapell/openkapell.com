@@ -1,6 +1,8 @@
 (() => {
   const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], ko = document.documentElement.lang === 'ko', tr = (a, b) => (ko ? a : b);
   const press = (list, on) => list.forEach((b) => b.setAttribute('aria-pressed', String(b === on)));
+  const koGo = $('#ko-go'), tongues = navigator.languages && navigator.languages.length ? [...navigator.languages] : [navigator.language || ''];
+  if (koGo) koGo.hidden = !/^ko/i.test((tongues.map((x) => /^(ko|en)\b/i.exec(x)).find(Boolean) || ['en'])[0]);
   const seats = $$('.seat'), wires = $$('.wire');
   const light = (i) => [seats, wires].forEach((L) => L.forEach((e, k) => e.classList.toggle('on', k === i)));
   seats.forEach((e, i) => { e.addEventListener('pointerenter', () => light(i)); e.addEventListener('focus', () => light(i)); });
